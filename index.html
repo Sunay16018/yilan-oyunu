@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Snake Pro: Portal Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-container">
+    <div id="toast" class="hidden"></div>
+    <div id="stats-bar">
+        <div id="player-info" onclick="changeAccount()">
+            <span id="player-name">Giris Yap</span> <small>??</small>
+        </div>
+        <div id="puan-info">PUAN: <span id="total-gold">0</span></div>
+    </div>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    
+    <div id="login-screen" class="menu-screen hidden">
+        <h1>SNAKE GIRIS</h1>
+        <input type="text" id="username-input" placeholder="Kullanici Adi">
+        <input type="password" id="password-input" placeholder="Sifre">
+        <button class="menu-btn" onclick="login()">BAGLAN</button>
+    </div>
+
+    <div id="main-menu" class="menu-screen">
+        <h1 class="glow-text">SNAKE PRO</h1>
+        <button class="menu-btn" onclick="handleStart()">OYUNA BASLA</button>
+        <button class="menu-btn" onclick="showScreen('market-menu')">MARKET</button>
+        <button class="menu-btn" onclick="showScreen('leaderboard-menu')">SIRALAMA</button>
+    </div>
+
+    <div id="market-menu" class="menu-screen hidden">
+        <h2>SKINLER</h2>
+        <div class="market-grid" id="market-list"></div>
+        <button class="menu-btn secondary" onclick="showScreen('main-menu')">GERI</button>
+    </div>
+
+    <div id="leaderboard-menu" class="menu-screen hidden">
+        <h2>SIRALAMA</h2>
+        <div id="leaderboard-list"></div>
+        <button class="menu-btn secondary" onclick="showScreen('main-menu')">GERI</button>
+    </div>
+
+    <div id="death-screen" class="menu-screen hidden">
+        <h1 style="color:#ff4444">ELENDIN!</h1>
+        <div id="final-score"></div>
+        <button class="menu-btn secondary" onclick="showScreen('main-menu')">ANA MENÜ</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto"><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg"></audio>
+<audio id="deathSound" preload="auto"><source src="https://assets.mixkit.co/active_storage/sfx/212/212-preview.mp3" type="audio/mpeg"></audio>
+<audio id="reviveSound" preload="auto"><source src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" type="audio/mpeg"></audio>
+<audio id="eatSound" preload="auto"><source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+:root { --neon: #00ffcc; }
+body { background: #000; color: #fff; font-family: 'Courier New', monospace; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+#game-container { position: relative; width: 400px; }
+canvas { background: #080808; border: 3px solid #222; border-radius: 10px; cursor: crosshair; box-shadow: 0 0 20px rgba(0,255,204,0.1); }
+#stats-bar { display: flex; justify-content: space-between; padding: 10px; color: var(--neon); font-weight: bold; }
+.menu-screen { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.96); z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.hidden { display: none !important; }
+.glow-text { font-size: 3em; color: var(--neon); text-shadow: 0 0 15px var(--neon); }
+.menu-btn { background: #111; color: #fff; border: 2px solid var(--neon); padding: 12px; margin: 5px; width: 220px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.rank-item { background: #111; border: 1px solid #333; padding: 10px; margin: 5px; width: 85%; display: flex; justify-content: space-between; }
+.highlight { border: 2px solid var(--neon); box-shadow: 0 0 10px var(--neon); }
+input { background: #222; border: 1px solid var(--neon); color: white; padding: 10px; margin: 5px; border-radius: 5px; text-align: center; }
+#toast { position: fixed; top: 15px; background: var(--neon); color: #000; padding: 10px 20px; border-radius: 5px; z-index: 200; font-weight: bold; }
